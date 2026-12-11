@@ -1,0 +1,28 @@
+{
+  "name": "mmm-spacemissiontracker",
+  "version": "1.2.1",
+  "author": "TouaregWarrior",
+  "description": "Track spacecraft missions and Earth distances using NASA/JPL Horizons.",
+  "keywords": [
+    "space",
+    "spacecraft",
+    "nasa",
+    "astronomy",
+    "missions"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/TouaregWarrior/MMM-SpaceMissionTracker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TouaregWarrior/MMM-SpaceMissionTracker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TouaregWarrior/MMM-SpaceMissionTracker/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --check MMM-SpaceMissionTracker.js && node --check node_helper.js && node --test test.js"
+  }
+}

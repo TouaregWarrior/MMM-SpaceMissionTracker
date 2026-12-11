@@ -1,0 +1,16 @@
+.MMM-SpaceMissionTracker .smt { width: 390px; max-width: 100%; text-align: left; font-size: 16px; line-height: 1.25; box-sizing: border-box; }
+.MMM-SpaceMissionTracker .smt-header { font-size: 15px; color: #aaa; border-bottom: 1px solid #666; padding-bottom: 3px; margin-bottom: 6px; }
+.MMM-SpaceMissionTracker .smt-heading { display: flex; align-items: center; gap: 8px; height: max(68px, calc(var(--smt-graphic-size) * .81)); margin-bottom: 6px; }
+.MMM-SpaceMissionTracker .smt-info { flex: 1; min-width: 0; }
+.MMM-SpaceMissionTracker .smt-name { font-size: 24px; line-height: 1.05; margin: 0; }
+.MMM-SpaceMissionTracker .smt-info .smt-label { font-size: 16px; line-height: 1.2; margin-top: 3px; }
+.MMM-SpaceMissionTracker .smt-graphic { width: var(--smt-graphic-size); height: calc(var(--smt-graphic-size) * .81); object-fit: contain; flex-shrink: 0; }
+.MMM-SpaceMissionTracker .smt-row { display: grid; grid-template-columns: 43% minmax(0, 1fr); column-gap: 6px; align-items: center; min-height: 25px; margin: 0; }
+.MMM-SpaceMissionTracker .smt-label { color: #aaa; }
+.MMM-SpaceMissionTracker .smt-value { text-align: right; font-size: 16px; line-height: 1.15; }
+.MMM-SpaceMissionTracker .smt-milestone { border-top: 1px solid #333; margin-top: 6px; padding-top: 5px; text-align: center; min-height: 53px; }
+.MMM-SpaceMissionTracker .smt-milestone > .smt-label { font-size: 11px; line-height: 14px; }
+.MMM-SpaceMissionTracker .smt-event { font-size: 16px; line-height: 19px; }
+.MMM-SpaceMissionTracker .smt-date { color: #aaa; font-size: 13px; line-height: 16px; }
+.MMM-SpaceMissionTracker .smt-dots { text-align: center; color: #999; font-size: 12px; line-height: 16px; margin-top: 4px; }
+.MMM-SpaceMissionTracker .smt-cache { font-size: 11px; text-align: center; line-height: 14px; }
