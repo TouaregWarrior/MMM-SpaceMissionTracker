@@ -151,10 +151,12 @@ Automatic selection skips unavailable trajectories, using cached readings when p
 - Author: TouaregWarrior
 - Licence: [MIT](LICENSE.md)
 - Release history: [CHANGELOG.md](CHANGELOG.md)
-- Based on Dennis Rosenbaum's MMM-Template.
 
-## Support Development
+## Support
 
-If you find this module useful and would like to support further development, you can buy me a coffee.
+If you find this module useful and would like to support its development, you can buy me a coffee.
 
+[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/touaregwarrior)
+
+For bug reports and suggestions, use [GitHub Issues](https://github.com/TouaregWarrior/MMM-Sunsynk/issues).
 [![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/touaregwarrior)
