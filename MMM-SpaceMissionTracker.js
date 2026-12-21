@@ -1,5 +1,5 @@
 Module.register('MMM-SpaceMissionTracker',{
- defaults:{missions:[],maxMissions:10,randomiseMissions:false,showGraphic:true,graphicSize:85,showLaunchDate:false,updateInterval:3600000,rotationInterval:15000,showAU:true,showSignalTime:true,showMilestone:true,showUpdateTime:true,showIndicators:true,animationSpeed:500},
+ defaults:{width:'390px',header:'SPACE MISSION TRACKER',missions:[],maxMissions:10,randomiseMissions:false,showGraphic:true,graphicSize:85,showLaunchDate:false,updateInterval:3600000,rotationInterval:15000,showAU:true,showSignalTime:true,showMilestone:true,showUpdateTime:true,showIndicators:true,animationSpeed:500},
  getStyles(){return ['MMM-SpaceMissionTracker.css'];},
  start(){this.missionData=[];this.index=0;this.updated=null;this.active=true;this.fetchData();this.startTimers();},
  fetchData(){this.sendSocketNotification('SMT_FETCH',{instance:this.identifier,missions:this.config.missions,maxMissions:this.config.maxMissions,randomiseMissions:this.config.randomiseMissions,interval:this.config.updateInterval});},
@@ -7,8 +7,8 @@ Module.register('MMM-SpaceMissionTracker',{
  suspend(){clearInterval(this.refreshTimer);clearInterval(this.rotateTimer);},
  resume(){this.fetchData();this.startTimers();},
  socketNotificationReceived(n,p){if(n!=='SMT_DATA'||p.instance!==this.identifier)return;this.missionData=p.data;this.updated=p.at;this.index=this.index%Math.max(1,this.missionData.length);this.updateDom(this.config.animationSpeed);},
- getDom(){const root=document.createElement('div');root.className='smt';root.style.setProperty('--smt-graphic-size',Math.max(48,Math.min(160,Number(this.config.graphicSize)||85))+'px');const add=(parent,cls,value)=>{const el=document.createElement('div');el.className=cls;el.textContent=value;parent.appendChild(el);return el;};
- add(root,'smt-header', 'SPACE MISSION TRACKER'+(this.config.showUpdateTime&&this.updated?' ('+new Date(this.updated).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false})+')':''));
+ getDom(){const root=document.createElement('div');root.className='smt';root.style.width=typeof this.config.width==='number'?this.config.width+'px':this.config.width;root.style.setProperty('--smt-graphic-size',Math.max(48,Math.min(160,Number(this.config.graphicSize)||85))+'px');const add=(parent,cls,value)=>{const el=document.createElement('div');el.className=cls;el.textContent=value;parent.appendChild(el);return el;};
+ add(root,'smt-header', this.config.header+(this.config.showUpdateTime&&this.updated?' ('+new Date(this.updated).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})+')':''));
  const m=this.missionData[this.index];if(!m){add(root,'dimmed small',this.updated?'No valid missions selected':'Loading missions…');return root;}
  const heading=add(root,'smt-heading','');const info=add(heading,'smt-info','');add(info,'smt-name bright',m.name);add(info,'smt-label small',m.agency);if(this.config.showGraphic){const img=document.createElement('img');img.className='smt-graphic';img.alt=m.name+' schematic';img.src=this.file('graphics/'+m.key+'.svg');heading.appendChild(img);}
  const line=(label,value)=>{const r=add(root,'smt-row','');add(r,'smt-label',label);add(r,'bright smt-value',value);};

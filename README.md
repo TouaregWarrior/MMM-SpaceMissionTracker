@@ -1,6 +1,6 @@
 # MMM-SpaceMissionTracker
 
-A [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) module by TouaregWarrior displaying selected spacecraft, elapsed mission time, Earth distance and mission milestones. Distance is calculated from NASA/JPL Horizons Earth-centred geometric position vectors.
+A [MagicMirror²](https://magicmirror.builders/) module by TouaregWarrior displaying selected spacecraft, elapsed mission time, Earth distance and mission milestones. Distance is calculated from NASA/JPL Horizons Earth-centred geometric position vectors.
 
 ## Example
 
@@ -47,7 +47,10 @@ Add an entry to the existing `modules` array in `~/MagicMirror/config/config.js`
 ### Minimal example
 
 ```js
-{ module: 'MMM-SpaceMissionTracker', position: 'top_right' },
+{ 
+  module: 'MMM-SpaceMissionTracker', 
+  position: 'top_right' 
+},
 ```
 
 ### Full example
@@ -57,6 +60,8 @@ Add an entry to the existing `modules` array in `~/MagicMirror/config/config.js`
   module: 'MMM-SpaceMissionTracker',
   position: 'top_right',
   config: {
+    width: "390px",
+    header: "Space Mission Tracker",
     missions: [],
     maxMissions: 10,
     randomiseMissions: false,
@@ -79,6 +84,8 @@ Add an entry to the existing `modules` array in `~/MagicMirror/config/config.js`
 
 | Option | Default | Description |
 |---|---|---|
+| width | `390px` | CSS width or numeric pixel width |
+| header | `SPACE MISSION TRACKER` | Custom internal module heading |
 | missions | [] | Automatic catalogue; optional ordered list of keys below |
 | maxMissions | 10 | Maximum displayed missions; 0 means all |
 | randomiseMissions | false | Shuffle candidates on each refresh |
@@ -90,7 +97,7 @@ Add an entry to the existing `modules` array in `~/MagicMirror/config/config.js`
 | showAU | true | Show astronomical units |
 | showSignalTime | true | Show approximate one-way light travel time |
 | showMilestone | true | Show selected historical milestone |
-| showUpdateTime | true | Show last completed refresh time in brackets |
+| showUpdateTime | true | Show last completed refresh time in brackets (HH:MM:SS) |
 | showIndicators | true | Show rotation dots |
 | animationSpeed | 500 | DOM transition duration in milliseconds |
 
@@ -142,20 +149,28 @@ Automatic selection skips unavailable trajectories, using cached readings when p
 | Rotation appears slow | Check `rotationInterval` and whether more than one mission is available. |
 | Graphic missing | Check `showGraphic` and that the bundled module files are present. |
 
-## Developer commands
+## Notifications
 
-`npm test` runs syntax checks and offline parser tests. No installation is needed. No external MagicMirror notifications are required.
+No public MagicMirror notifications are used. Internal socket notifications handle data requests and responses.
 
-## Project Information
+## Development
 
-- Author: TouaregWarrior
-- Licence: [MIT](LICENSE.md)
-- Release history: [CHANGELOG.md](CHANGELOG.md)
+`npm test` runs syntax checks and offline parser tests. No installation is needed.
 
 ## Support
 
-If you find this module useful and would like to support its development, you can buy me a coffee.
+If you find this module useful, please consider buying me a coffee to support its continued development.
+
+All my MagicMirror modules are developed and maintained in my spare time.
 
 [![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/touaregwarrior)
 
-For bug reports and suggestions, use [GitHub Issues](https://github.com/TouaregWarrior/MMM-Sunsynk/issues).
+For bug reports and suggestions, use [GitHub Issues](https://github.com/TouaregWarrior/MMM-SpaceMissionTracker/issues).
+
+## License
+
+[MIT](LICENSE.md)
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).

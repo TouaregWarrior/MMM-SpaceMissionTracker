@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MMM-SpaceMissionTracker configuration",
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": [
+        "string",
+        "number"
+      ],
+      "default": "390px",
+      "description": "CSS width or numeric pixel width."
+    },
+    "header": {
+      "type": "string",
+      "default": "SPACE MISSION TRACKER"
+    },
+    "missions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "voyager1",
+          "voyager2",
+          "newHorizons",
+          "parker",
+          "solarOrbiter",
+          "jwst",
+          "europa",
+          "juice",
+          "psyche",
+          "lucy",
+          "bepicolombo",
+          "osiris",
+          "hera",
+          "marsExpress",
+          "mro",
+          "hope"
+        ]
+      },
+      "default": []
+    },
+    "maxMissions": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0
+    },
+    "graphicSize": {
+      "type": "integer",
+      "default": 85,
+      "minimum": 48,
+      "maximum": 160
+    },
+    "updateInterval": {
+      "type": "integer",
+      "default": 3600000,
+      "minimum": 300000
+    },
+    "rotationInterval": {
+      "type": "integer",
+      "default": 15000,
+      "minimum": 3000
+    },
+    "animationSpeed": {
+      "type": "integer",
+      "default": 500,
+      "minimum": 0
+    },
+    "randomiseMissions": {
+      "type": "boolean",
+      "default": false
+    },
+    "showGraphic": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLaunchDate": {
+      "type": "boolean",
+      "default": false
+    },
+    "showAU": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSignalTime": {
+      "type": "boolean",
+      "default": true
+    },
+    "showMilestone": {
+      "type": "boolean",
+      "default": true
+    },
+    "showUpdateTime": {
+      "type": "boolean",
+      "default": true
+    },
+    "showIndicators": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false
+}
